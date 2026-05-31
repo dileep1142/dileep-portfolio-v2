@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>DevTrack Dashboard</title>
+
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h2 class="sidebar-logo">DevTrack</h2>
+      </div>
+
+      <ul class="sidebar-links">
+        <li><a href="index.html">Portfolio</a></li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#tasks">Tasks</a></li>
+        <li><a href="#github">GitHub</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Dashboard</h1>
+          <p>Track your productivity</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+          <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Tasks</h3>
+          <p id="total-tasks">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Completed</h3>
+          <p id="completed-tasks">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Pending</h3>
+          <p id="pending-tasks">0</p>
+        </div>
+      </section>
+
+      <section id="tasks" class="task-section">
+        <div class="task-header">
+          <h2>Tasks</h2>
+          <p>Manage your daily work</p>
+
+          <form id="task-form">
+            <input type="text" id="task-input" placeholder="Enter a task..." required />
+            <button type="submit">Add Task</button>
+          </form>
+        </div>
+
+        <div class="task-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+        </div>
+
+        <div id="task-list" class="task-list"></div>
+      </section>
+
+      <section id="github" class="github-section">
+        <div class="github-card">
+          <div class="github-header">
+            <h2>GitHub Profile</h2>
+
+            <button id="load-github-btn" class="github-btn">
+              Load GitHub
+            </button>
+          </div>
+
+          <p id="github-loading" style="display:none;">Loading...</p>
+          <p id="github-error" style="color:red;"></p>
+
+          <div id="github-profile" class="github-content" style="display:none;">
+            <img id="github-avatar" alt="GitHub profile avatar" />
+
+            <div class="github-stat">
+              <h3>Name</h3>
+              <p id="github-name"></p>
+            </div>
+
+            <div class="github-stat">
+              <h3>Repos</h3>
+              <p id="github-repos"></p>
+            </div>
+
+            <div class="github-stat">
+              <h3>Followers</h3>
+              <p id="github-followers"></p>
+            </div>
+
+            <div class="github-stat">
+              <h3>Following</h3>
+              <p id="github-following"></p>
+            </div>
+
+            <div class="github-stat">
+              <h3>Bio</h3>
+              <p id="github-bio"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="activity-section">
+        <h2>Productivity Overview</h2>
+        <canvas id="taskChart"></canvas>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/tasks.js"></script>
+  <script src="./js/theme.js"></script>
+  <script src="./js/github.js"></script>
+  <script src="./js/chart.js"></script>
+  <script src="./js/sidebar.js"></script>
+
+</body>
+</html>
